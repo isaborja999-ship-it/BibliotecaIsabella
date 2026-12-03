@@ -62,6 +62,7 @@ public static class Program
                 2. Usuarios
                 3. Préstamos y devoluciones
                 4. Estadísticas (KPIs)
+                5. Comparar Array y List (actividad 8)
                 0. Salir
                 """);
             switch (LeerTexto("Opción"))
@@ -70,6 +71,7 @@ public static class Program
                 case "2": Ejecutar(MenuUsuarios); break;
                 case "3": Ejecutar(MenuPrestamos); break;
                 case "4": Ejecutar(MostrarEstadisticas); break;
+                case "5": Ejecutar(MostrarComparacionArrayLista); break;
                 case "0": salir = true; Console.WriteLine("¡Hasta pronto! Los datos quedaron guardados."); break;
                 default: Console.WriteLine("Opción no válida."); break;
             }
@@ -222,6 +224,38 @@ public static class Program
             Préstamos activos:          {_prestamoService.TotalActivos()}
             Préstamos vencidos:         {_prestamoService.TotalVencidos()}
             """);
+    }
+
+    private static void MostrarComparacionArrayLista()
+    {
+        const int cantidad = 100_000;
+        const int repeticiones = 100;
+        var arreglo = Enumerable.Range(0, cantidad).ToArray();
+        var lista = arreglo.ToList();
+        var objetivo = cantidad - 1;
+
+        _ = Array.IndexOf(arreglo, objetivo);
+        _ = lista.IndexOf(objetivo);
+
+        var tiempoArreglo = System.Diagnostics.Stopwatch.StartNew();
+        for (var i = 0; i < repeticiones; i++)
+        {
+            if (Array.IndexOf(arreglo, objetivo) != objetivo)
+                throw new InvalidOperationException("La búsqueda en el arreglo no encontró el elemento.");
+        }
+        tiempoArreglo.Stop();
+
+        var tiempoLista = System.Diagnostics.Stopwatch.StartNew();
+        for (var i = 0; i < repeticiones; i++)
+        {
+            if (lista.IndexOf(objetivo) != objetivo)
+                throw new InvalidOperationException("La búsqueda en la lista no encontró el elemento.");
+        }
+        tiempoLista.Stop();
+
+        Console.WriteLine($"Búsqueda del último elemento en {cantidad:N0} valores ({repeticiones} repeticiones):");
+        Console.WriteLine($"Array: {tiempoArreglo.Elapsed.TotalMilliseconds:F3} ms");
+        Console.WriteLine($"List:  {tiempoLista.Elapsed.TotalMilliseconds:F3} ms");
     }
 
     // ================================================================
