@@ -1,5 +1,7 @@
 # Sistema de Biblioteca — Persistencia con SQLite y patrón repositorio
 
+Versión: 1.1.0
+
 Proyecto en C# (.NET 10) con arquitectura por capas. Sustituye el almacenamiento en `List<T>`
 por una base de datos SQLite (`Microsoft.Data.Sqlite`), de modo que los datos se conservan entre ejecuciones.
 
