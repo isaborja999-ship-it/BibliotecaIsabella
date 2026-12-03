@@ -62,6 +62,7 @@ SELECT * FROM prestamos;
 | Métodos de mapeo (`MapearLibro`, `MapearUsuario`, `MapearPrestamo`) | `Repositories/*Repository.cs` |
 | Servicios que reciben repositorios por constructor | `Services/*Service.cs` |
 | Al menos 2 KPIs con `ExecuteScalar()` | `Contar()`, `ContarActivos()`, `PromedioAnio()` |
+| Comparación de búsqueda entre `Array` y `List` | Opción 5 del menú principal (100.000 elementos, 100 repeticiones) |
 | Transacción en préstamo y devolución | `Repositories/PrestamoRepository.Transacciones.cs` |
 | `catch (SqliteException ex) when (ex.SqliteErrorCode == 19)` | `Repositories/*` y `Program.cs` |
 | Excepciones personalizadas (`LibroNoDisponibleException`, etc.) | `Exceptions/BibliotecaException.cs` |
